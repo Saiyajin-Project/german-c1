@@ -24,7 +24,7 @@ UNITS.forEach((u, n) => {
   u.R = u.rm.trim().split('\n').map((l, i) => { const p = split(l), id = 'c1:' + u.id + ':r' + i; CARD[id] = { id, de: p[0], en: p[1], u: u.id, rm: 1 }; DECK.c1.push(id); return id; });
   u.dw = LONG.length ? LONG[n % LONG.length] : null;
 });
-for (const d of ['b1', 'b2']) (window['DECK_' + d.toUpperCase()] || []).forEach((c, i) => { const id = d + ':' + c[0]; if (CARD[id]) return; CARD[id] = { id, de: c[0], en: c[1], info: c[2], ex: c[3], exen: c[4], au: d + '_' + i, d }; DECK[d].push(id); });
+for (const d of ['b1', 'b2']) (window['DECK_' + d.toUpperCase()] || []).forEach((c, i) => { const id = d + ':' + c[0]; if (CARD[id]) return; CARD[id] = { id, de: c[0], en: c[1], info: c[2], ex: c[3], exen: c[4], au: c[5] || d + '_' + i, d }; DECK[d].push(id); });
 const KINDS = {
   words: ['🃏', 'Words', 10], gram: ['📘', 'Grammar', 12], drill: ['✍️', 'Grammar practice', 10], read: ['📖', 'Lesen', 12], listen: ['🎧', 'Hören', 10],
   dw: ['📻', 'Real German radio', 12], write: ['📝', 'Schreiben', 20], speak: ['🗣️', 'Sprechen', 10], revise: ['🔍', 'Improve your text', 10], check: ['🏁', 'Unit test', 10]
